@@ -15,3 +15,4 @@ void print_array(int *a, int n);
 
 #endif
 int _atoi(char *s);
+char *_strcat(char *dest, char *src);
