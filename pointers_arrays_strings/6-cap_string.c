@@ -1,6 +1,35 @@
 #include "main.h"
 
 /**
+ * is_separator - checks if a character separates words
+ * @c: character to check
+ *
+ * Return: 1 if separator, otherwise 0
+ */
+static int is_separator(char c)
+{
+switch (c)
+{
+case ' ':
+case '\t':
+case '\n':
+case ',':
+case ';':
+case '.':
+case '!':
+case '?':
+case '"':
+case '(':
+case ')':
+case '{':
+case '}':
+return (1);
+default:
+return (0);
+}
+}
+
+/**
  * cap_string - capitalizes the first letter of each word
  * @str: string to capitalize
  *
@@ -13,10 +42,10 @@ int i;
 i = 0;
 while (str[i] != '\0')
 {
-if (i == 0 || str[i - 1] == ' ' || str[i - 1] == '\t' || str[i - 1] == '\n' || str[i - 1] == ',' || str[i - 1] == ';' || str[i - 1] == '.' || str[i - 1] == '!' || str[i - 1] == '?' || str[i - 1] == '"' || str[i - 1] == '(' || str[i - 1] == ')' || str[i - 1] == '{' || str[i - 1] == '}')
+if (i == 0 || is_separator(str[i - 1]))
 {
 if (str[i] >= 'a' && str[i] <= 'z')
-str[i] = str[i] - 32;
+str[i] -= 32;
 }
 i++;
 }
