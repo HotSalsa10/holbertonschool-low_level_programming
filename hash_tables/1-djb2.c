@@ -13,12 +13,10 @@ int c;
 
 hash = 5381;
 while ((c = *str++))
-hash = hash * 33;
-		while (c > 0)
-		{
-			hash++;
-			c--;
-		}
+{
+hash *= 33;
+hash += c;
+}
 
 return (hash);
 }
