@@ -17,7 +17,6 @@ unsigned int i;
 
 if (h == NULL)
 return (NULL);
-
 if (idx == 0)
 return (add_dnodeint(h, n));
 
@@ -28,9 +27,10 @@ while (current != NULL && i < idx)
 current = current->next;
 i++;
 }
-
 if (i != idx)
 return (NULL);
+if (current == NULL)
+return (add_dnodeint_end(h, n));
 
 new_node = malloc(sizeof(dlistint_t));
 if (new_node == NULL)
