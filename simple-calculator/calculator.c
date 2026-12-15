@@ -60,9 +60,9 @@ int main(void)
             break;
         }
 
-        printf("Enter first number: ");
+        printf("A: ");
         scanf("%lf", &first);
-        printf("Enter second number: ");
+        printf("B: ");
         scanf("%lf", &second);
 
         switch (choice)
