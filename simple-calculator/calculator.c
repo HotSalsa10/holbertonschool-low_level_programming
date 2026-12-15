@@ -79,7 +79,7 @@ int main(void)
             case 4:
                 if (second == 0)
                 {
-                    printf("Error: division by zero.\n");
+                    printf("Error: division by zero\n");
                     continue;
                 }
                 result = divide(first, second);
