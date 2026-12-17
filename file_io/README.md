@@ -3,3 +3,4 @@
 C functions that use the open, read, write and close system calls.
 
 0. read_textfile - reads a text file and prints it to the standard output
+1. create_file - creates a file with rw------- permissions and writes text in it
