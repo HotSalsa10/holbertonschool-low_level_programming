@@ -8,3 +8,4 @@ C functions that use recursion instead of loops.
 3. factorial - returns the factorial of a number
 4. _pow_recursion - returns x raised to the power of y
 5. _sqrt_recursion - returns the natural square root of a number
+6. is_prime_number - returns 1 if a number is prime, otherwise 0
