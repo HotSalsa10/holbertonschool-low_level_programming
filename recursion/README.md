@@ -7,3 +7,4 @@ C functions that use recursion instead of loops.
 2. _strlen_recursion - returns the length of a string
 3. factorial - returns the factorial of a number
 4. _pow_recursion - returns x raised to the power of y
+5. _sqrt_recursion - returns the natural square root of a number
