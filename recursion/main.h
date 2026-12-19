@@ -11,5 +11,8 @@ int find_sqrt(int n, int i);
 int _sqrt_recursion(int n);
 int check_divisor(int n, int i);
 int is_prime_number(int n);
+int get_length(char *s);
+int check_ends(char *s, int start, int end);
+int is_palindrome(char *s);
 
 #endif
