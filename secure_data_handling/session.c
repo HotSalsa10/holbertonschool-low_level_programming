@@ -10,13 +10,24 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 	if (!s)
 		return NULL;
 
-	s->id = (char *)id;
+	/* keep our own copy of the id, the caller's buffer can change */
+	s->id = NULL;
+	if (id) {
+		s->id = (char *)malloc(strlen(id) + 1);
+		if (!s->id) {
+			free(s);
+			return NULL;
+		}
+		strcpy(s->id, id);
+	}
 
 	s->uid = uid;
 
 	if (data_len > 0) {
 		s->data = (unsigned char *)malloc(data_len);
 		if (!s->data) {
+			free(s->id);
+			free(s);
 			return NULL;
 		}
 		memcpy(s->data, data, data_len);
