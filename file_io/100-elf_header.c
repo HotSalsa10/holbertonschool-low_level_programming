@@ -113,7 +113,6 @@ void print_type_entry(unsigned int type, unsigned long int entry,
 	unsigned long int res = 0;
 	int i, size = 8;
 
-	/* big endian files keep the bytes the other way, so flip them */
 	if (e_ident[EI_DATA] == ELFDATA2MSB)
 	{
 		type = ((type >> 8) | (type << 8)) & 0xffff;

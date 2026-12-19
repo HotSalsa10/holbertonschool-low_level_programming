@@ -28,7 +28,6 @@ int store_add(store_t *st, session_t *s)
 	cur = st->head;
 	while (cur) {
 		if (cur->sess && cur->sess->id && strcmp(cur->sess->id, s->id) == 0) {
-			/* main drops s when we say no, so we free it here */
 			session_destroy(s);
 			return 0;
 		}
@@ -79,7 +78,6 @@ int store_delete(store_t *st, const char *id, session_t **out)
 			else
 				st->head = cur->next;
 
-			/* if the caller wants the session it owns it now, else we free it */
 			if (out)
 				*out = cur->sess;
 			else

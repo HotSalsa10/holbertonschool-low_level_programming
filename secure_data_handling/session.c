@@ -10,7 +10,6 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 	if (!s)
 		return NULL;
 
-	/* keep our own copy of the id, the caller's buffer can change */
 	s->id = NULL;
 	if (id) {
 		s->id = (char *)malloc(strlen(id) + 1);
@@ -54,7 +53,6 @@ int session_set_data(session_t *s, const unsigned char *data, size_t data_len)
 		return 1;
 	}
 
-	/* if realloc fails the old buffer is still ours, so keep it */
 	tmp = (unsigned char *)realloc(s->data, data_len);
 	if (!tmp)
 		return 0;
